@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ShopSmart AI</title><link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header" data-header></header>
+  <main>
+    <section class="hero"><div class="container">
+      <h1>Shop smarter with AI.</h1>
+      <p>Discover products, compare options and find what fits your needs with ShopSmart AI.</p>
+      <a class="button" href="products.html">Explore products</a>
+    </div></section>
+    <section class="section" id="categories"><div class="container">
+      <h2 class="section-title">Featured products</h2><div class="grid" data-featured></div>
+    </div></section>
+  </main>
+  <button class="chat-toggle" data-chat-toggle aria-label="Open AI assistant">AI</button>
+  <aside class="chat-panel" data-chat-panel>
+    <div class="chat-header">ShopSmart AI Assistant</div>
+    <div class="messages" data-messages>
+      <div class="message assistant">Welcome! Ask me about products, features, recommendations or availability.</div>
+    </div>
+    <div class="suggestions">
+      <button data-suggestion="Suggest a laptop under ₹50,000">Laptop under ₹50,000</button>
+      <button data-suggestion="Which headphones are available?">Headphones</button>
+      <button data-suggestion="Recommend a good product for students">For students</button>
+    </div>
+    <form class="chat-form" data-chat-form><input data-chat-input maxlength="1000" aria-label="Chat message" placeholder="Ask about products"><button>Send</button></form>
+  </aside>
+  <footer>ShopSmart AI - Catalogue-grounded shopping assistance</footer>
+  <script src="js/main.js"></script><script src="js/chatbot.js"></script>
+  <script>
+    fetchProducts().then(products => {
+      document.querySelector("[data-featured]").innerHTML = products.slice(0, 8).map(productCard).join("");
+    }).catch(() => document.querySelector("[data-featured]").innerHTML = '<p class="empty">Products could not be loaded.</p>');
+  </script>
+</body>
+</html>
